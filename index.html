@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Marketplace Analyst — ИИ-аналитик для продавцов Ozon и Wildberries</title>
+<meta name="description" content="Персональный ИИ-аналитик маркетплейсов: причины падения прибыли, контроль рекламы и ДРР, воронка продаж, прогноз дефицита и конкретные рекомендации по каждому артикулу.">
+<link rel="icon" href="Assets/logo.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     Шапка: логотип, якорное меню, кнопка «Запросить демо»
+-->
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-in">
+    <a class="brand" href="#top" aria-label="AI Marketplace Analyst — на главную">
+      <img src="Assets/logo.png" alt="Логотип AI Marketplace Analyst" class="brand-logo">
+      <span class="brand-name">AI&nbsp;Marketplace&nbsp;Analyst</span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+      <a href="#features">Возможности</a>
+      <a href="#demo">Демонстрация</a>
+      <a href="#how">Как работает</a>
+      <a href="#who">Кому подходит</a>
+      <a href="#pricing">Тарифы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a href="#contacts" class="btn btn-primary btn-sm header-cta">Запросить демо</a>
+    <button class="burger" id="burgerBtn" aria-expanded="false" aria-controls="mainNav" aria-label="Открыть меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============================================================
+       ГЕРОЙ: презентация продукта + превью дашборда
+  -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="blob blob-a"></div>
+      <div class="blob blob-b"></div>
+      <div class="blob blob-c"></div>
+      <svg class="hero-arc" viewBox="0 0 900 300" fill="none" aria-hidden="true">
+        <path d="M-20 290 C 240 260, 560 190, 920 -30" stroke="url(#arcGrad)" stroke-width="2.5"/>
+        <defs>
+          <linearGradient id="arcGrad" x1="0" y1="290" x2="920" y2="-30" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#F97316"/><stop offset=".5" stop-color="#C026D3"/><stop offset="1" stop-color="#7C3AED"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <span class="badge badge-spark"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg>Аналитика маркетплейсов на базе ИИ</span>
+        <h1 id="heroTitle">Ваш персональный <em class="grad-text">ИИ-аналитик</em> маркетплейсов</h1>
+        <p class="hero-sub">Находит причины падения прибыли, следит за рекламой и остатками — и даёт конкретные рекомендации по каждому артикулу. Не просто цифры, а понятные действия.</p>
+        <div class="hero-actions">
+          <a href="#demo" class="btn btn-primary btn-lg"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Смотреть демонстрацию</a>
+          <a href="#features" class="btn btn-ghost btn-lg">Возможности продукта</a>
+        </div>
+        <div class="platform-chips" aria-label="Поддержка маркетплейсов">
+          <span class="chip chip-ozon"><span class="dot dot-live" aria-hidden="true"></span>Ozon · демонстрация</span>
+          <span class="chip chip-wb">Wildberries · в планах</span>
+        </div>
+      </div>
+
+      <!-- Превью-карточка дашборда (статичная, только оформление) -->
+      <div class="hero-visual" aria-hidden="true">
+        <div class="dash-preview">
+          <div class="dp-head">
+            <span class="dp-logo"></span>
+            <div class="dp-lines"><span class="dp-line w60"></span><span class="dp-line w30"></span></div>
+            <span class="dp-pill">Ноябрь</span>
+          </div>
+          <div class="dp-kpis">
+            <div class="dp-kpi"><span class="dp-kpi-label">Выручка</span><span class="dp-kpi-val">2,4 млн ₽</span><span class="dp-kpi-delta up">+12%</span></div>
+            <div class="dp-kpi"><span class="dp-kpi-label">Прибыль</span><span class="dp-kpi-val">284 тыс ₽</span><span class="dp-kpi-delta up">+8%</span></div>
+            <div class="dp-kpi"><span class="dp-kpi-label">Маржа</span><span class="dp-kpi-val">11,4%</span><span class="dp-kpi-delta up">+1,2</span></div>
+          </div>
+          <div class="dp-chart">
+            <svg viewBox="0 0 300 70" preserveAspectRatio="none" class="dp-spark">
+              <path d="M0 62 C 30 55, 45 44, 70 46 S 120 30, 150 34 S 210 22, 240 16 S 275 10, 300 7" class="dp-spark-line"/>
+              <path d="M0 62 C 30 55, 45 44, 70 46 S 120 30, 150 34 S 210 22, 240 16 S 275 10, 300 7 L300 70 L0 70 Z" class="dp-spark-fill"/>
+            </svg>
+          </div>
+          <div class="dp-ai">
+            <svg class="i" aria-hidden="true"><use href="#i-spark"/></svg>
+            <p><strong>ИИ-рекомендация:</strong> 5 артикулов с потенциалом роста прибыли до +18%</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Полоса-обещание под героем -->
+    <div class="wrap hero-strip reveal-row">
+      <div class="strip-item"><svg class="i" aria-hidden="true"><use href="#i-bars"/></svg><span>Полная аналитика Ozon и Wildberries</span></div>
+      <div class="strip-item"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg><span>Конкретные рекомендации от ИИ</span></div>
+      <div class="strip-item"><svg class="i" aria-hidden="true"><use href="#i-funnel"/></svg><span>Воронка продаж по каждому SKU</span></div>
+      <div class="strip-item"><svg class="i" aria-hidden="true"><use href="#i-rocket"/></svg><span>Рост прибыли и маржинальности</span></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ДЕМО-ПАНЕЛЬ — интерактивный центр страницы
+       Все данные тестовые, приходят из js/data.js
+  -->
+  <section class="section" id="demo" aria-labelledby="demoTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Демонстрация</span>
+        <h2 id="demoTitle">Как выглядит аналитика вашего магазина</h2>
+        <p class="section-sub">Попробуйте сами: переключайте магазины и периоды, кликайте по вкладкам, фильтрам и артикулам. Данные на панели меняются.</p>
+      </div>
+
+      <div class="panel-shell reveal">
+        <!-- Постоянный дисклеймер о тестовых данных -->
+        <div class="demo-disclaimer" role="note">
+          <svg class="i" aria-hidden="true"><use href="#i-info"/></svg>
+          Демонстрация: все данные тестовые. Реальные кабинеты и API не подключены.
+        </div>
+
+        <!-- Верхняя панель управления -->
+        <div class="panel-topbar">
+          <div class="seg-group" role="group" aria-label="Выбор магазина">
+            <span class="seg-label">Магазин:</span>
+            <div class="seg" id="storeSwitch">
+              <button class="seg-btn is-active" data-store="alpha" aria-pressed="true">Магазин «Альфа»</button>
+              <button class="seg-btn" data-store="beta" aria-pressed="false">Магазин «Бета»</button>
+              <button class="seg-btn" data-store="gamma" aria-pressed="false">Магазин «Гамма»</button>
+            </div>
+          </div>
+          <div class="seg-group" role="group" aria-label="Выбор маркетплейса">
+            <span class="seg-label">Маркетплейс:</span>
+            <div class="seg" id="marketSwitch">
+              <button class="seg-btn is-active" data-market="ozon" aria-pressed="true">Ozon</button>
+              <button class="seg-btn is-planned" data-market="wb" aria-pressed="false" title="Wildberries — поддержка в планах">WB · в планах</button>
+            </div>
+          </div>
+          <div class="period-group">
+            <label class="seg-label" for="periodSelect">Период:</label>
+            <select id="periodSelect" class="period-select">
+              <option value="7">7 дней</option>
+              <option value="30" selected>30 дней</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="panel-body">
+          <!-- Сайдбар с вкладками -->
+          <nav class="panel-nav" id="panelNav" role="tablist" aria-label="Разделы демо-панели">
+            <button class="pnav-btn is-active" data-tab="overview" role="tab" aria-selected="true"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Обзор</button>
+            <button class="pnav-btn" data-tab="products" role="tab" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-box"/></svg>Товары и маржа</button>
+            <button class="pnav-btn" data-tab="ads" role="tab" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-mega"/></svg>Продвижение и ДРР</button>
+            <button class="pnav-btn" data-tab="funnel" role="tab" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-funnel"/></svg>Воронка продаж</button>
+            <button class="pnav-btn" data-tab="stock" role="tab" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg>Поставки и остатки</button>
+            <button class="pnav-btn" data-tab="planfact" role="tab" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg>План-факт</button>
+            <button class="pnav-btn" data-tab="ai" role="tab" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg>Рекомендации ИИ</button>
+          </nav>
+
+          <!-- Контент вкладок (заполняется из js) -->
+          <div class="panel-content">
+            <section class="ppage is-active" id="tab-overview" role="tabpanel" aria-label="Обзор">
+              <div class="ppage-head">
+                <h3>Обзор бизнеса</h3>
+                <span class="ppage-period" id="ovPeriodLabel">1–30 ноября</span>
+              </div>
+              <div class="kpi-row" id="kpiRow"><!-- KPI-карточки создаются в app.js --></div>
+              <div class="chart-card">
+                <div class="chart-head"><h4>Динамика выручки</h4><span class="pill pill-up" id="ovRevDelta">—</span></div>
+                <div class="chart-host" id="revenueChart"></div>
+                <p class="chart-note" id="ovRevNote"></p>
+              </div>
+              <a href="#ai-note" class="ai-banner" id="ovAiBanner" role="button" tabindex="0">
+                <span class="ai-banner-ico"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg></span>
+                <span class="ai-banner-text"><strong>Рекомендации ИИ</strong><span id="ovAiText">—</span></span>
+                <span class="ai-banner-cta">Смотреть рекомендации <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              </a>
+            </section>
+
+            <section class="ppage" id="tab-products" role="tabpanel" aria-label="Товары и маржа" hidden>
+              <div class="ppage-head">
+                <h3>Прибыль и маржинальность по артикулам</h3>
+                <div class="chip-filters" id="productFilters" role="group" aria-label="Фильтр по маржинальности">
+                  <button class="cf-btn is-active" data-filter="all">Все</button>
+                  <button class="cf-btn" data-filter="good">Прибыльные</button>
+                  <button class="cf-btn" data-filter="low">Низкомаржинальные</button>
+                  <button class="cf-btn" data-filter="bad">Убыточные</button>
+                </div>
+              </div>
+              <div class="hint" id="productsHint">Пороги: прибыльные — маржа ≥ 15%, убыточные — ниже 0. В таблице — тестовые данные.</div>
+              <div class="table-scroll"><table class="data-table" id="productsTable">
+                <thead><tr>
+                  <th>Артикул</th><th>Товар</th>
+                  <th class="t-right sortable" data-key="revenue">Выручка</th>
+                  <th class="t-right">Себест.</th><th class="t-right">Комиссия</th><th class="t-right">Логистика</th><th class="t-right">Реклама</th>
+                  <th class="t-right sortable" data-key="profit">Прибыль</th>
+                  <th class="t-right sortable" data-key="margin">Маржа</th>
+                </tr></thead>
+                <tbody></tbody>
+              </table></div>
+              <p class="chart-note">Клик по «Выручка», «Прибыль» или «Маржа» — сортировка. Все суммы — тестовые.</p>
+            </section>
+
+            <section class="ppage" id="tab-ads" role="tabpanel" aria-label="Продвижение и ДРР" hidden>
+              <div class="ppage-head"><h3>Реклама и ДРР</h3><span class="ppage-period">ДРР — доля рекламных расходов в выручке</span></div>
+              <div class="chart-card">
+                <div class="chart-head"><h4>Рекламный расход по дням</h4><span class="pill pill-neutral" id="adsTargetPill">Целевой ДРР: 12%</span></div>
+                <div class="chart-host" id="adsChart"></div>
+              </div>
+              <div class="table-scroll"><table class="data-table" id="adsTable">
+                <thead><tr>
+                  <th>Кампания</th><th>Тип</th><th class="t-right">Расход</th><th class="t-right">CTR</th><th class="t-right">CPC</th>
+                  <th class="t-right">Заказы</th><th class="t-right">Выручка</th><th class="t-right">ДРР</th><th>Статус</th>
+                </tr></thead>
+                <tbody></tbody>
+              </table></div>
+              <p class="chart-note">Красная отметка — ДРР выше целевого. Кампании и метрики — тестовые.</p>
+            </section>
+
+            <section class="ppage" id="tab-funnel" role="tabpanel" aria-label="Воронка продаж" hidden>
+              <div class="ppage-head">
+                <h3>Воронка продаж по артикулу</h3>
+                <div class="sku-select-row">
+                  <label for="funnelSku">Артикул:</label>
+                  <select id="funnelSku" class="period-select"></select>
+                </div>
+              </div>
+              <div class="funnel-host" id="funnelChart"></div>
+              <div class="hint" id="funnelHint">—</div>
+              <p class="chart-note">Показы → переходы → корзина → заказ → выкуп. Самый слабый этап подсвечен.</p>
+            </section>
+
+            <section class="ppage" id="tab-stock" role="tabpanel" aria-label="Поставки и остатки" hidden>
+              <div class="ppage-head"><h3>Остатки и прогноз дефицита</h3><span class="ppage-period">по скорости продаж последних 14 дней</span></div>
+              <div class="stock-cards" id="stockCards"></div>
+              <div class="table-scroll"><table class="data-table" id="supplyTable">
+                <thead><tr><th>Артикул</th><th>Товар</th><th class="t-right">Остаток</th><th class="t-right">Скорость</th><th class="t-right">Через 14 дней</th><th>Рекомендация</th></tr></thead>
+                <tbody></tbody>
+              </table></div>
+              <p class="chart-note">Расчёт поставки — по тестовым данным. В реальном сервисе учитываются сроки поставки и кластеры.</p>
+            </section>
+
+            <section class="ppage" id="tab-planfact" role="tabpanel" aria-label="План-факт" hidden>
+              <div class="ppage-head"><h3>План и факт по выручке</h3><span class="ppage-period" id="pfPeriodLabel">ноябрь</span></div>
+              <div class="kpi-row compact" id="pfKpiRow"></div>
+              <div class="chart-card">
+                <div class="chart-head"><h4>План → факт → прогноз</h4>
+                  <span class="legend"><span class="legend-item"><span class="swatch swatch-solid"></span>Факт</span>
+                  <span class="legend-item"><span class="swatch swatch-dash"></span>План</span>
+                  <span class="legend-item"><span class="swatch swatch-dot"></span>Прогноз</span></span>
+                </div>
+                <div class="chart-host" id="planfactChart"></div>
+              </div>
+              <p class="chart-note">Прогноз строится по текущему темпу продаж (тестовые данные).</p>
+            </section>
+
+            <section class="ppage" id="tab-ai" role="tabpanel" aria-label="Рекомендации ИИ" hidden>
+              <div class="ppage-head"><h3>ИИ-рекомендации по проблемным товарам</h3><span class="ppage-period">проблема → причина → действие</span></div>
+              <div class="ai-cards" id="aiCards"></div>
+              <p class="chart-note">Рекомендации сформированы на тестовых данных. В сервисе они приходят автоматически в Telegram.</p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ВОЗМОЖНОСТИ
+  -->
+  <section class="section section-tint" id="features" aria-labelledby="featTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Возможности</span>
+        <h2 id="featTitle">Всё, что нужно для управления прибылью</h2>
+        <p class="section-sub">Не дашборд ради дашборда — набор аналитики, которая отвечает на вопрос «что делать?»</p>
+      </div>
+      <div class="feature-grid reveal-row">
+        <article class="feature-card">
+          <span class="f-ico" data-ico="profit"><svg class="i" aria-hidden="true"><use href="#i-bars"/></svg></span>
+          <h3>Прибыль и маржинальность</h3>
+          <p>Видно, какой товар зарабатывает, а какой съедает деньги: себестоимость, комиссии, логистика и реклама — по каждому артикулу.</p>
+        </article>
+        <article class="feature-card">
+          <span class="f-ico" data-ico="ads"><svg class="i" aria-hidden="true"><use href="#i-mega"/></svg></span>
+          <h3>Реклама и ДРР</h3>
+          <p>Расход, CTR, CPC и ДРР по кампаниям. Кампании с ДРР выше целевого подсвечиваются сами.</p>
+        </article>
+        <article class="feature-card">
+          <span class="f-ico" data-ico="funnel"><svg class="i" aria-hidden="true"><use href="#i-funnel"/></svg></span>
+          <h3>Воронка продаж</h3>
+          <p>Показы → переходы → корзина → заказ → выкуп: видно, на каком этапе теряется покупатель, и что исправить.</p>
+        </article>
+        <article class="feature-card">
+          <span class="f-ico" data-ico="stock"><svg class="i" aria-hidden="true"><use href="#i-truck"/></svg></span>
+          <h3>Остатки и поставки</h3>
+          <p>Дни запаса и прогноз дефицита по скорости продаж. Поставка планируется заранее, а не когда товар кончился.</p>
+        </article>
+        <article class="feature-card">
+          <span class="f-ico" data-ico="plan"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg></span>
+          <h3>План-факт и прогноз</h3>
+          <p>Сравнение с планом по выручке и прибыли, прогноз до конца месяца и темп, нужный для цели.</p>
+        </article>
+        <article class="feature-card">
+          <span class="f-ico" data-ico="ai"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg></span>
+          <h3>ИИ-рекомендации</h3>
+          <p>Проблема → причина → конкретное действие → ожидаемый эффект. По каждому проблемному артикулу.</p>
+        </article>
+      </div>
+      <div class="feature-wide reveal-row">
+        <article class="wide-card">
+          <span class="w-ico tg"><svg class="i" aria-hidden="true"><use href="#i-tg"/></svg></span>
+          <div>
+            <h3>Отчёты и уведомления в Telegram</h3>
+            <p>Ежедневные сводки и мгновенные уведомления о проблемах: кончается товар, ДРР вышло за предел, маржа упала. Без входа в кабинет.</p>
+          </div>
+          <span class="w-tag">В разработке</span>
+        </article>
+        <article class="wide-card">
+          <span class="w-ico multi"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg></span>
+          <div>
+            <h3>Несколько магазинов в одном окне</h3>
+            <p>Переключение между кабинетами и маркетплейсами: Ozon на старте, Wildberries — в планах.</p>
+          </div>
+          <span class="w-tag">В разработке</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       КАК РАБОТАЕТ — тёмный блок
+  -->
+  <section class="section section-dark" id="how" aria-labelledby="howTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker kicker-light">Как работает</span>
+        <h2 id="howTitle">Четыре шага до спокойного управления</h2>
+      </div>
+      <div class="steps reveal-row">
+        <div class="step">
+          <span class="step-num">01</span>
+          <h3>Подключение кабинета</h3>
+          <p>API-ключ с правами на чтение. Сервис видит данные, но не меняет цены, ставки и настройки.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">02</span>
+          <h3>Сбор данных</h3>
+          <p>Продажи, финансы, реклама и остатки собираются автоматически и сводятся по артикулам.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">03</span>
+          <h3>ИИ-анализ</h3>
+          <p>Поиск проблем и причин: что тянет прибыль вниз, где реклама не окупается, где близок дефицит.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">04</span>
+          <h3>Отчёты и действия</h3>
+          <p>Сводки в Telegram и конкретные рекомендации по каждому артикулу — с контролем результата.</p>
+        </div>
+      </div>
+      <p class="dark-note reveal">Подключение — только чтение. Сервис не управляет ценами, рекламой и остатками без вашего решения.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       КОМУ ПОДХОДИТ
+  -->
+  <section class="section" id="who" aria-labelledby="whoTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Кому подходит</span>
+        <h2 id="whoTitle">Сделан для тех, кто отвечает за результат</h2>
+      </div>
+      <div class="who-grid reveal-row">
+        <article class="who-card">
+          <span class="f-ico" data-ico="profit"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg></span>
+          <h3>Частный продавец</h3>
+          <p>Один кабинет, мало времени. Сервис сам следит за маржой, остатками и рекламой — вы получаете короткие отчёты и понятные действия.</p>
+        </article>
+        <article class="who-card">
+          <span class="f-ico" data-ico="ads"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span>
+          <h3>Команда менеджеров</h3>
+          <p>Несколько магазинов и один источник правды: план-факт по кабинетам, разделение ответственности, готовые отчёты для руководства.</p>
+        </article>
+        <article class="who-card">
+          <span class="f-ico" data-ico="ai"><svg class="i" aria-hidden="true"><use href="#i-rocket"/></svg></span>
+          <h3>Агентство с клиентами</h3>
+          <p>Десятки кабинетов в одном окне: масштабный контроль маржи и ДРР, приоритизация проблем, меньше рутины в отчётности.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ТАРИФЫ — без цен, статус «в разработке»
+  -->
+  <section class="section section-tint" id="pricing" aria-labelledby="priceTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Тарифы</span>
+        <h2 id="priceTitle">Тарифы формируются — цены объявим при запуске</h2>
+        <p class="section-sub">Сейчас продукт в разработке. Структура тарифов показывает, как сервис будет масштабироваться под разные задачи.</p>
+      </div>
+      <div class="price-grid reveal-row">
+        <article class="price-card">
+          <h3>Старт</h3>
+          <p class="price-desc">Для одного кабинета</p>
+          <span class="price-tag">Цена при запуске</span>
+          <ul>
+            <li>1 магазин Ozon</li>
+            <li>Аналитика прибыли и ДРР</li>
+            <li>Воронка и остатки</li>
+            <li>Ежедневный отчёт в Telegram</li>
+          </ul>
+        </article>
+        <article class="price-card price-card-featured">
+          <span class="p-badge">Популярный выбор</span>
+          <h3>Бизнес</h3>
+          <p class="price-desc">Для команды и нескольких магазинов</p>
+          <span class="price-tag">Цена при запуске</span>
+          <ul>
+            <li>До 5 кабинетов</li>
+            <li>План-факт и прогнозирование</li>
+            <li>ИИ-рекомендации по всем SKU</li>
+            <li>Готовые отчёты для руководства</li>
+          </ul>
+        </article>
+        <article class="price-card">
+          <h3>Агентство</h3>
+          <p class="price-desc">Для управления клиентскими кабинетами</p>
+          <span class="price-tag">Цена при запуске</span>
+          <ul>
+            <li>Неограниченно кабинетов</li>
+            <li>Приоритетные уведомления</li>
+            <li>Индивидуальные отчёты</li>
+            <li>Персональная поддержка</li>
+          </ul>
+        </article>
+      </div>
+      <p class="hint hint-center reveal">Wildberries добавим после запуска Ozon-версии — без доплаты за подключение в рамках тех же тарифов, если решим иначе, сообщим заранее.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       КОНТАКТЫ — демо-форма заявки
+  -->
+  <section class="section" id="contacts" aria-labelledby="contTitle">
+    <div class="wrap contacts-in">
+      <div class="contacts-copy reveal">
+        <span class="kicker">Контакты</span>
+        <h2 id="contTitle">Узнайте первым о запуске</h2>
+        <p class="section-sub">Оставьте заявку — сообщим о запуске сервиса и пригласим на персональную демонстрацию. Сейчас работает демо-версия сайта.</p>
+        <div class="conf-note">
+          <svg class="i" aria-hidden="true"><use href="#i-info"/></svg>
+          Форма работает в демо-режиме: заявка не отправляется и никуда не передаётся.
+        </div>
+      </div>
+      <form class="lead-form reveal" id="leadForm" novalidate>
+        <div class="f-row">
+          <label for="fName">Как вас зовут</label>
+          <input id="fName" name="name" type="text" autocomplete="name" placeholder="Дмитрий" required>
+        </div>
+        <div class="f-row">
+          <label for="fShop">Ваш магазин или бренд</label>
+          <input id="fShop" name="shop" type="text" placeholder="Например: «Альфа-Трейд», Ozon" required>
+        </div>
+        <div class="f-row">
+          <label for="fContact">Telegram или e-mail для связи</label>
+          <input id="fContact" name="contact" type="text" placeholder="@nickname или mail@example.com" required>
+        </div>
+        <div class="f-row">
+          <label for="fComment">Комментарий <span class="opt">(необязательно)</span></label>
+          <textarea id="fComment" name="comment" rows="3" placeholder="Сколько у вас кабинетов, что болит сильнее всего…"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block">Отправить заявку</button>
+        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ФУТЕР
+  -->
+  <footer class="site-footer">
+    <div class="wrap footer-in">
+      <div class="footer-brand">
+        <img src="Assets/logo.png" alt="Логотип AI Marketplace Analyst" class="brand-logo">
+        <span class="brand-name">AI Marketplace Analyst</span>
+      </div>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="#features">Возможности</a>
+        <a href="#demo">Демонстрация</a>
+        <a href="#how">Как работает</a>
+        <a href="#who">Кому подходит</a>
+        <a href="#pricing">Тарифы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="footer-meta">
+        <span class="chip chip-ozon"><span class="dot dot-live" aria-hidden="true"></span>Ozon</span>
+        <span class="chip chip-wb">Wildberries · в планах</span>
+      </div>
+      <p class="footer-copy">© 2026 AI Marketplace Analyst. Проект в разработке. Все данные на сайте — тестовые.</p>
+    </div>
+  </footer>
+
+</main>
+
+<!-- Общий тултип для графиков -->
+<div class="chart-tooltip" id="chartTooltip" role="tooltip" aria-hidden="true"></div>
+
+<!-- SVG-спрайт иконок -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zm7 11l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14z" fill="currentColor"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 20V10h3.5v10H4zm6.25 0V4h3.5v16h-3.5zM16.5 20v-7H20v7h-3.5z" fill="currentColor"/></symbol>
+    <symbol id="i-funnel" viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6.5L10 21v-9L4 5z" fill="currentColor"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13m-5-6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 10.5V17M12 7.2v.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.5L12 4l8 7.5V20h-5.5v-5h-5v5H4v-8.5z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zm0 5.5v12.5m8-12.5L12 8.5 4 8.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mega" viewBox="0 0 24 24"><path d="M4 10v4l6 1 9 5V4l-9 5-6 1zm0 4v4.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 7h11v10H2zM13 10h5l4 4v3h-9v-7zM7 20a2 2 0 100-4 2 2 0 000 4zm10 0a2 2 0 100-4 2 2 0 000 4z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-tg" viewBox="0 0 24 24"><path d="M21 4.5L2.8 11.2c-1 .4-1 1.8 0 2.2l4.7 1.7 1.8 5.2c.3.9 1.5 1 1.9.2l2.5-3.8 4.8 3.6c.7.5 1.7.1 1.9-.7L22 5.6c.2-.9-.6-1.5-1-1.1z" fill="currentColor"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 15c-1-4.5 1-10 8-13 0 8-2.5 12-8 13zm0 0c-4.5-1-8-3.5-9-6.5 3 .5 6 1.5 9 6.5zm0 0l2.5 2.5M9 20a4 4 0 01-5 0 4 4 0 010-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M3 20c.5-3.5 3-5 6-5s5.5 1.5 6 5m1-12a3 3 0 010 5.5M18 20c-.2-2-1-3.6-2.3-4.6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 7.5V12l3 2.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<script src="js/data.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

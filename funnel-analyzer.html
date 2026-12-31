@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Анализатор воронки Ozon (MVP) · AI Marketplace Analyst</title>
+<meta name="description" content="Анализатор воронки продаж Ozon: сравнение двух недель по расширенным отчётам Seller Analytics. Файлы обрабатываются локально, без интернета.">
+<link rel="icon" href="Assets/logo.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/funnel.css">
+</head>
+<body>
+
+<!-- Иконки страницы (дополнение к фирменному набору демо-версии) -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5m0 0l-4 4m4-4l4 4M4 17v3h16v-3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 5v11m0 0l-4-4m4 4l4-4M4 17v3h16v-3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 8.5V13m0 3.2v.3m-9 3.5h18L12 3.5 3 20z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 7.5V12l3 2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zm7 11l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14z" fill="currentColor"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 10.5V17M12 7.2v.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-funnel" viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6.5L10 21v-9L4 5z" fill="currentColor"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H6m5 6l-6-6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24"><path d="M4 5h16v14H4V5zm0 5h16M9 10v9m5-9v9" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></symbol>
+</svg>
+
+<!-- ============================================================
+     Шапка страницы анализатора
+-->
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html" aria-label="AI Marketplace Analyst — на сайт проекта">
+      <img src="Assets/logo.png" alt="Логотип AI Marketplace Analyst" class="brand-logo">
+      <span class="brand-name">AI&nbsp;Marketplace&nbsp;Analyst</span>
+    </a>
+    <nav class="fa-nav" aria-label="Навигация анализатора">
+      <a href="index.html" class="fa-nav-link"><svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg>Сайт</a>
+      <a href="index.html#demo" class="fa-nav-link">Демо-версия</a>
+    </nav>
+    <span class="chip chip-ozon"><span class="dot dot-live" aria-hidden="true"></span>MVP · Ozon · работает локально</span>
+  </div>
+</header>
+
+<main class="fa-main">
+
+  <!-- ============================================================
+       Заголовок страницы
+  -->
+  <section class="fa-hero">
+    <div class="wrap">
+      <span class="badge badge-spark"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg>MVP — этап разработки</span>
+      <h1>Анализатор <em class="grad-text">воронки продаж</em> Ozon</h1>
+      <p class="hero-sub">
+        Загрузите два расширенных отчёта Ozon Seller за две недели — анализатор сопоставит товары,
+        сравнит воронку по неделям и подготовит рекомендации.
+        Файлы обрабатываются локально в браузере и не отправляются на другие серверы.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Шаг 1. Загрузка отчётов
+  -->
+  <section class="section fa-section" id="uploadSection" aria-labelledby="uploadTitle">
+    <div class="wrap">
+      <div class="panel-shell">
+        <div class="demo-disclaimer" role="note">
+          <svg class="i" aria-hidden="true"><use href="#i-info"/></svg>
+          Обработка полностью локальная: файлы читаются в браузере и никуда не передаются.
+          Данные реальных отчётов не сохраняются и не публикуются.
+        </div>
+
+        <div class="ppage-head">
+          <h3 id="uploadTitle">Загрузка отчётов</h3>
+          <span class="ppage-period">Шаг 1 из 2</span>
+        </div>
+
+        <div class="fa-upload-row">
+          <!-- Карточка загрузки недели 1 -->
+          <label class="fa-upload-tile" id="dropWeek1" for="fileWeek1">
+            <svg class="i" aria-hidden="true"><use href="#i-upload"/></svg>
+            <span class="fa-upload-title">Неделя 1</span>
+            <span class="fa-upload-hint" id="hintWeek1">Перетащите файл или нажмите<br>(ранний период, XLSX)</span>
+            <input type="file" id="fileWeek1" accept=".xlsx" hidden>
+          </label>
+          <!-- Карточка загрузки недели 2 -->
+          <label class="fa-upload-tile" id="dropWeek2" for="fileWeek2">
+            <svg class="i" aria-hidden="true"><use href="#i-upload"/></svg>
+            <span class="fa-upload-title">Неделя 2</span>
+            <span class="fa-upload-hint" id="hintWeek2">Перетащите файл или нажмите<br>(последняя неделя, XLSX)</span>
+            <input type="file" id="fileWeek2" accept=".xlsx" hidden>
+          </label>
+        </div>
+
+        <div class="fa-actions">
+          <button class="btn btn-primary btn-lg" id="btnAnalyze" disabled>Запустить анализ</button>
+          <button class="btn btn-ghost btn-sm" id="btnDemoData" disabled title="Появится после этапа 3">
+            <svg class="i" aria-hidden="true"><use href="#i-spark"/></svg>Попробовать на тестовых данных
+          </button>
+        </div>
+
+        <details class="fa-download-details">
+          <summary>Скачать тестовые отчёты Excel для проверки анализатора</summary>
+          <div class="fa-download-row">
+            <button class="btn btn-ghost btn-sm" id="btnDownloadWeek1" disabled title="Появится после этапа 2">
+              <svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Тестовый отчёт — неделя 1 (XLSX)
+            </button>
+            <button class="btn btn-ghost btn-sm" id="btnDownloadWeek2" disabled title="Появится после этапа 2">
+              <svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Тестовый отчёт — неделя 2 (XLSX)
+            </button>
+            <p class="hint">Синтетические файлы повторяют структуру официальных отчётов Ozon. Реальных коммерческих данных в них нет.</p>
+          </div>
+        </details>
+
+        <div class="chart-card fa-status-card" id="validationCard" hidden>
+          <div class="chart-head"><h4>Проверка отчётов</h4><span class="fa-status-pill" id="validationPill">—</span></div>
+          <ul class="fa-checklist" id="validationList"></ul>
+          <p class="chart-note" id="validationNote"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Шаг 2. Результаты анализа (заполняется после загрузки)
+  -->
+  <div id="resultsArea" hidden>
+
+    <section class="section fa-section" aria-labelledby="dynamicsTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Динамика</span>
+          <h2 id="dynamicsTitle">Общая динамика магазина</h2>
+        </div>
+        <div class="kpi-row" id="storeKpis">
+          <!-- KPI-карточки создает render.js -->
+        </div>
+      </div>
+    </section>
+
+    <section class="section fa-section" aria-labelledby="funnelTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Воронка</span>
+          <h2 id="funnelTitle">Воронка продаж: неделя к неделе</h2>
+        </div>
+        <div class="panel-shell">
+          <div class="fa-funnel-grid" id="funnelGrid">
+            <!-- Две колонки воронки создает render.js -->
+          </div>
+          <ul class="fa-checklist" id="analysisWarnings"></ul>
+          <p class="chart-note" id="funnelNote">
+            Методология: часть добавлений в корзину идёт напрямую из поиска и каталога, минуя карточку товара.
+            Официальные конверсии Ozon и расчётные показатели выводятся раздельно.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section fa-section" id="goodsSection" aria-labelledby="tableTitle" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Товары</span>
+          <h2 id="tableTitle">Сравнение по товарам</h2>
+        </div>
+        <div class="panel-shell">
+          <div class="fa-table-toolbar">
+            <input type="search" id="tableSearch" class="fa-search" placeholder="Поиск по SKU или артикулу" aria-label="Поиск по товарам">
+            <select id="tableFilter" class="period-select" aria-label="Фильтр товаров">
+              <option value="all">Все товары</option>
+              <option value="problems">Проблемные</option>
+              <option value="growth">С ростом заказов</option>
+              <option value="decline">С падением заказов</option>
+            </select>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table fa-table" id="productTable">
+              <thead id="productTableHead"></thead>
+              <tbody id="productTableBody"></tbody>
+            </table>
+          </div>
+          <p class="chart-note" id="tableNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section fa-section" id="problemsSection" aria-labelledby="problemsTitle" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Приоритеты</span>
+          <h2 id="problemsTitle">Наиболее проблемные позиции</h2>
+        </div>
+        <div class="fa-problem-list" id="problemList">
+          <!-- Карточки проблемных товаров создает render.js -->
+        </div>
+      </div>
+    </section>
+
+    <section class="section fa-section" id="conclusionSection" aria-labelledby="aiTitle" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Итоги</span>
+          <h2 id="aiTitle">Общий вывод и рекомендации</h2>
+        </div>
+        <div class="panel-shell">
+          <div class="fa-rec-group" id="generalConclusion">
+            <!-- Общий вывод создает render.js -->
+          </div>
+          <div class="fa-rec-group" id="recList">
+            <!-- Рекомендации по товарам создает render.js -->
+          </div>
+          <p class="chart-note" id="limitsNote">
+            Ограничения анализа по двум неделям: без себестоимости и маржи; рекомендации основаны
+            на динамике показателей отчёта. Выводы по товарам с малым числом заказов следует считать
+            предварительными.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /resultsArea -->
+
+</main>
+
+<footer class="fa-footer">
+  <div class="wrap fa-footer-in">
+    <span>© 2026 AI Marketplace Analyst · Анализатор воронки Ozon — MVP, данные обрабатываются локально</span>
+    <nav aria-label="Навигация в подвале">
+      <a href="index.html">Сайт</a> · <a href="index.html#demo">Демо-версия</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/vendor/xlsx.full.min.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/funnel/parse.js"></script>
+<script src="js/funnel/analyze.js"></script>
+<script src="js/funnel/rules.js"></script>
+<script src="js/funnel/fixtures.js"></script>
+<script src="js/funnel/render.js"></script>
+<script src="js/funnel/main.js"></script>
+</body>
+</html>

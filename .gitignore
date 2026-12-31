@@ -1,0 +1,39 @@
+# Секреты и окружение
+.env
+.env.*
+*.key
+*.pem
+credentials*.json
+secrets*.json
+token*.json
+*.local.json
+
+# Личные и конфиденциальные файлы (не публиковать)
+# Реальные выгрузки Ozon и прочие отчёты в репозиторий не попадают
+*.xlsx
+*.xls
+*.pdf
+Отчёт*.md
+реальный_*.md
+CLAUDE_local.md
+# Локальная инструкция AI-ассистента: хранится только на компьютере владельца
+CLAUDE.md
+
+# Служебное
+Thumbs.db
+Desktop.ini
+*.tmp
+~$*
+*.log
+
+# Служебные папки инструментов (артефакты проверки, не код проекта)
+.playwright-mcp/
+MCP_Test/
+.zip_check_tmp/
+deploy/
+
+# Резервные копии
+*_backup_*.md
+*.bak
+backups/
+*.zip
